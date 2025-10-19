@@ -1,0 +1,215 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}网络招聘数据可视化分析系统{% endblock %}</title>
+    
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
+    
+    <!-- Font Awesome 5 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'visualization:dashboard' %}">
+                <i class="fas fa-chart-bar"></i> 招聘数据分析系统
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mr-auto">
+                    {% if user.is_authenticated %}
+                        <!-- 数据可视化 -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="vizDropdown" role="button" 
+                               data-toggle="dropdown">
+                                <i class="fas fa-chart-line"></i> 数据分析
+                            </a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="{% url 'visualization:dashboard' %}">
+                                    <i class="fas fa-tachometer-alt"></i> 数据仪表盘
+                                </a>
+                                <a class="dropdown-item" href="{% url 'visualization:job_analysis' %}">
+                                    <i class="fas fa-briefcase"></i> 职位分析
+                                </a>
+                                <a class="dropdown-item" href="{% url 'visualization:skill_analysis' %}">
+                                    <i class="fas fa-code"></i> 技能分析
+                                </a>
+                                <a class="dropdown-item" href="{% url 'visualization:salary_analysis' %}">
+                                    <i class="fas fa-dollar-sign"></i> 薪资分析
+                                </a>
+                                <a class="dropdown-item" href="{% url 'visualization:company_analysis' %}">
+                                    <i class="fas fa-building"></i> 公司分析
+                                </a>
+                            </div>
+                        </li>
+                        
+                        <!-- 职位匹配 -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="matchDropdown" role="button" 
+                               data-toggle="dropdown">
+                                <i class="fas fa-heart"></i> 职位匹配
+                            </a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="{% url 'job_matching:match_results' %}">
+                                    <i class="fas fa-list"></i> 匹配结果
+                                </a>
+                                <a class="dropdown-item" href="{% url 'job_matching:recommendations' %}">
+                                    <i class="fas fa-star"></i> 职位推荐
+                                </a>
+                                <a class="dropdown-item" href="{% url 'job_matching:export_report' %}">
+                                    <i class="fas fa-file-excel"></i> 导出报告
+                                </a>
+                            </div>
+                        </li>
+                        
+                        <!-- 个人中心 -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" 
+                               data-toggle="dropdown">
+                                <i class="fas fa-user"></i> 个人中心
+                            </a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="{% url 'user_profile:skill_list' %}">
+                                    <i class="fas fa-cogs"></i> 我的技能
+                                </a>
+                                <a class="dropdown-item" href="{% url 'user_profile:salary_expectation' %}">
+                                    <i class="fas fa-money-bill-wave"></i> 薪资期望
+                                </a>
+                                <a class="dropdown-item" href="{% url 'user_profile:personal_info' %}">
+                                    <i class="fas fa-id-card"></i> 个人信息
+                                </a>
+                            </div>
+                        </li>
+                        
+                        <!-- 管理后台 (仅管理员可见) -->
+                        {% if user.is_staff %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" 
+                               data-toggle="dropdown">
+                                <i class="fas fa-tools"></i> 系统管理
+                            </a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" href="{% url 'admin_management:dashboard' %}">
+                                    <i class="fas fa-tachometer-alt"></i> 管理首页
+                                </a>
+                                <a class="dropdown-item" href="{% url 'admin_management:user_list' %}">
+                                    <i class="fas fa-users"></i> 用户管理
+                                </a>
+                                <a class="dropdown-item" href="{% url 'admin_management:job_list' %}">
+                                    <i class="fas fa-briefcase"></i> 职位管理
+                                </a>
+                                <a class="dropdown-item" href="{% url 'data_collection:upload' %}">
+                                    <i class="fas fa-upload"></i> 数据上传
+                                </a>
+                                <a class="dropdown-item" href="{% url 'admin_management:system_config' %}">
+                                    <i class="fas fa-cog"></i> 系统配置
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="/admin/">
+                                    <i class="fas fa-shield-alt"></i> Django管理后台
+                                </a>
+                            </div>
+                        </li>
+                        {% endif %}
+                    {% endif %}
+                </ul>
+                
+                <!-- 右侧用户菜单 -->
+                <ul class="navbar-nav">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                               data-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> {{ user.username }}
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="{% url 'auth:profile' %}">
+                                    <i class="fas fa-user-edit"></i> 编辑资料
+                                </a>
+                                <a class="dropdown-item" href="{% url 'auth:change_password' %}">
+                                    <i class="fas fa-key"></i> 修改密码
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="{% url 'auth:logout' %}">
+                                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                                </a>
+                            </div>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'auth:login' %}">
+                                <i class="fas fa-sign-in-alt"></i> 登录
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'auth:register' %}">
+                                <i class="fas fa-user-plus"></i> 注册
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 消息提示 -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="close" data-dismiss="alert">
+                <span>&times;</span>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <!-- 主内容区域 -->
+    <main class="py-4">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="fas fa-copyright"></i> 2025 网络招聘数据可视化分析系统 | 
+                基于Django 3.2.25开发
+            </p>
+            <p class="mb-0">
+                <small>技术栈：Django + MySQL + Pandas + Chart.js + Bootstrap</small>
+            </p>
+        </div>
+    </footer>
+    
+    <!-- jQuery -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    
+    <!-- Bootstrap 4 JS -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- 自定义JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

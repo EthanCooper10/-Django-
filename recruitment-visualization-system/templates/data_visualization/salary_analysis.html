@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>薪资水平分析</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/charts.js' %}"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>薪资水平分析</h1>
+        <div id="salary-chart" style="width: 100%; height: 400px;"></div>
+        <div class="analysis-summary">
+            <h2>分析总结</h2>
+            <p>在此部分，您可以查看不同职位的薪资水平分布情况，以及行业内的薪资趋势。</p>
+        </div>
+        <div class="data-table">
+            <h2>薪资数据表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>职位</th>
+                        <th>平均薪资</th>
+                        <th>最高薪资</th>
+                        <th>最低薪资</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for salary in salary_data %}
+                    <tr>
+                        <td>{{ salary.position }}</td>
+                        <td>{{ salary.average }}</td>
+                        <td>{{ salary.high }}</td>
+                        <td>{{ salary.low }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // 这里可以添加图表初始化的JavaScript代码
+        const salaryData = {{ salary_data|safe }};
+        // 使用图表库绘制薪资图表
+        drawSalaryChart(salaryData);
+    </script>
+</body>
+</html>

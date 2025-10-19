@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>数据可视化分析仪表盘</h2>
+<ul>
+    <li><a href="{% url 'job_analysis' %}">职位总体分析</a></li>
+    <li><a href="{% url 'skill_analysis' %}">技能需求分析</a></li>
+    <li><a href="{% url 'salary_analysis' %}">薪资水平分析</a></li>
+    <li><a href="{% url 'company_analysis' %}">公司竞争分析</a></li>
+</ul>
+{% endblock %}

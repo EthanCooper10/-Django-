@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}确认导入 - 网络招聘数据分析系统{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">
+                <i class="fas fa-database"></i> 确认导入数据
+            </h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">文件：{{ file_record.original_name }}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h5><i class="fas fa-info-circle"></i> 确认导入</h5>
+                        <p class="mb-0">
+                            即将导入 <strong>{{ file_record.valid_rows }}</strong> 条记录到数据库。
+                            此操作可能需要几分钟时间，请耐心等待。
+                        </p>
+                    </div>
+                    
+                    <h5 class="mb-3">文件信息：</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th width="200">原始文件名</th>
+                            <td>{{ file_record.original_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>文件类型</th>
+                            <td>{{ file_record.get_file_type_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>文件大小</th>
+                            <td>{{ file_record.file_size|filesizeformat }}</td>
+                        </tr>
+                        <tr>
+                            <th>总行数</th>
+                            <td>{{ file_record.total_rows }}</td>
+                        </tr>
+                        <tr>
+                            <th>有效行数</th>
+                            <td class="text-success font-weight-bold">{{ file_record.valid_rows }}</td>
+                        </tr>
+                        <tr>
+                            <th>上传时间</th>
+                            <td>{{ file_record.uploaded_at|date:"Y-m-d H:i:s" }}</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="mt-4">
+                        <form method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check"></i> 确认导入
+                            </button>
+                        </form>
+                        <a href="{% url 'data_collection:upload' %}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> 取消
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

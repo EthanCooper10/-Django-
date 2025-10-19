@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招聘数据可视化仪表板</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/charts.js' %}"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>招聘数据可视化仪表板</h1>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'data_visualization:job_analysis' %}">职位分析</a></li>
+                <li><a href="{% url 'data_visualization:skill_analysis' %}">技能需求分析</a></li>
+                <li><a href="{% url 'data_visualization:salary_analysis' %}">薪资水平分析</a></li>
+                <li><a href="{% url 'data_visualization:company_analysis' %}">公司竞争分析</a></li>
+            </ul>
+        </nav>
+        <main>
+            <section id="overall-analysis">
+                <h2>整体招聘市场分析</h2>
+                <canvas id="overallChart"></canvas>
+            </section>
+            <section id="skill-demand-analysis">
+                <h2>技能需求分析</h2>
+                <canvas id="skillDemandChart"></canvas>
+            </section>
+            <section id="salary-level-analysis">
+                <h2>薪资水平分析</h2>
+                <canvas id="salaryLevelChart"></canvas>
+            </section>
+            <section id="company-competition-analysis">
+                <h2>公司竞争分析</h2>
+                <canvas id="companyCompetitionChart"></canvas>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2023 招聘数据可视化系统</p>
+        </footer>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

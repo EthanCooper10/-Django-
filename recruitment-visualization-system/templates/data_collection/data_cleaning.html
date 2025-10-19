@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}数据清洗 - 网络招聘数据分析系统{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">
+                <i class="fas fa-broom"></i> 数据清洗
+            </h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">文件：{{ file_record.original_name }}</h5>
+                </div>
+                <div class="card-body">
+                    <!-- 清洗统计 -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h3 class="text-primary">{{ original_count }}</h3>
+                                    <p class="mb-0">原始记录数</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h3 class="text-success">{{ cleaned_count }}</h3>
+                                    <p class="mb-0">清洗后记录数</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light">
+                                <div class="card-body text-center">
+                                    <h3 class="text-danger">{{ original_count|add:"-"|add:cleaned_count }}</h3>
+                                    <p class="mb-0">删除记录数</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 清洗日志 -->
+                    <h5 class="mb-3">清洗操作日志</h5>
+                    <div class="list-group mb-4">
+                        {% for log in cleaning_logs %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ log.action }}</h6>
+                                <small class="text-muted">影响 {{ log.affected_rows }} 行</small>
+                            </div>
+                            <p class="mb-0">{{ log.description }}</p>
+                        </div>
+                        {% empty %}
+                        <div class="list-group-item">
+                            <p class="mb-0 text-muted">数据质量良好，无需清洗</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- 数据预览 -->
+                    <h5 class="mb-3">清洗后数据预览（前10条）</h5>
+                    <div class="table-responsive">
+                        {{ sample_data|safe }}
+                <tbody>
+                    {% for row in cleaned_data.rows %}
+                    </div>
+                    
+                    <!-- 操作按钮 -->
+                    <div class="mt-4">
+                        <form method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check"></i> 确认清洗并继续
+                            </button>
+                        </form>
+                        <a href="{% url 'data_collection:upload' %}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> 取消
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

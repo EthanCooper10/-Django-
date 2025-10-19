@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" modified="2025-10-15T12:00:00.000Z" agent="5.0" version="22.1.11" etag="dfd-level0-final">
+  <diagram name="DFD Level 0 - 网络招聘数据可视化分析系统" id="dfd-level0">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 中心系统 -->
+        <mxCell id="system" value="网络招聘数据&#xa;可视化分析系统" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=16;fontStyle=1;strokeWidth=3;" parent="1" vertex="1">
+          <mxGeometry x="660" y="360" width="280" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- 外部实体 -->
+        <mxCell id="entity-user" value="普通用户" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;fontSize=14;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="120" y="410" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entity-admin" value="管理员" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=14;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1320" y="260" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entity-data-source" value="招聘数据源&#xa;开放平台API" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;fontSize=14;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1320" y="560" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 数据存储 -->
+        <mxCell id="store-warehouse" value="数据仓库" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=14;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="680" y="120" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：普通用户 → 系统 -->
+        <mxCell id="flow-user-input" value="注册登录/个人资料/匹配请求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-user" target="system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：系统 → 普通用户 -->
+        <mxCell id="flow-user-output" value="匹配结果/可视化图表/导出报告" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="system" target="entity-user" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：管理员 → 系统 -->
+        <mxCell id="flow-admin-input" value="用户管理/数据上传/爬虫配置" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-admin" target="system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：系统 → 管理员 -->
+        <mxCell id="flow-admin-output" value="统计报表/监控日志/采集状态" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="system" target="entity-admin" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：系统 → 数据源（爬虫请求） -->
+        <mxCell id="flow-crawler-request" value="爬虫调度请求/API查询" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="system" target="entity-data-source" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：数据源 → 系统（爬虫响应） -->
+        <mxCell id="flow-crawler-response" value="招聘职位数据/原始采集数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-data-source" target="system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：系统 → 数据仓库 -->
+        <mxCell id="flow-system-store-write" value="清洗后数据写入/更新" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="system" target="store-warehouse" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流：数据仓库 → 系统 -->
+        <mxCell id="flow-system-store-read" value="职位数据/匹配数据/统计数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-warehouse" target="system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

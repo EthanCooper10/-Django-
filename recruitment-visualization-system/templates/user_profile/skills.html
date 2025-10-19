@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技能管理</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>技能管理</h1>
+        <form method="POST" action="{% url 'user_profile:update_skills' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="skill_name">技能名称</label>
+                <input type="text" id="skill_name" name="skill_name" required>
+            </div>
+            <div class="form-group">
+                <label for="proficiency">熟练程度</label>
+                <select id="proficiency" name="proficiency" required>
+                    <option value="1">初级</option>
+                    <option value="2">中级</option>
+                    <option value="3">高级</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="experience_years">经验年限（年）</label>
+                <input type="number" id="experience_years" name="experience_years" min="0" required>
+            </div>
+            <button type="submit">添加技能</button>
+        </form>
+
+        <h2>已添加技能</h2>
+        <ul>
+            {% for skill in skills %}
+                <li>{{ skill.name }} - 熟练程度: {{ skill.proficiency }} - 经验年限: {{ skill.experience_years }}年</li>
+            {% empty %}
+                <li>尚未添加任何技能。</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

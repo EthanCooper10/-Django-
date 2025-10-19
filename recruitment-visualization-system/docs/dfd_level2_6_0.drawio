@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" modified="2025-10-15T12:00:00.000Z" agent="5.0" version="22.1.11" etag="dfd-level2-6-0-correct">
+  <diagram name="DFD Level 2 - 6.0 系统后台管理模块" id="dfd-level2-6">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 外部实体 -->
+        <mxCell id="entity-admin-system" value="管理员" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=14;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="140" y="260" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 数据存储 -->
+        <mxCell id="store-auth-system" value="D1 用户账户库" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="620" y="140" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store-log-system" value="D5 权限与日志库" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="940" y="560" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store-config-system" value="系统配置存储" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1320" y="160" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- 分解过程: 严格按照论文 -->
+        <mxCell id="process-6-1" value="6.1&#xa;用户权限管理" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="380" y="240" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-6-2" value="6.2&#xa;数据库管理" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="720" y="240" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-6-3" value="6.3&#xa;系统参数配置" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="240" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流 -->
+        <!-- 6.1 用户权限管理 -->
+        <mxCell id="flow-permission-request" value="权限配置请求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-admin-system" target="process-6-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-store-to-6-1" value="用户账户信息" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-auth-system" target="process-6-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-6-1-to-store" value="权限更新" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-1" target="store-auth-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-6-1-to-log" value="权限变更日志" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-1" target="store-log-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-permission-response" value="权限配置结果" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-1" target="entity-admin-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6.2 数据库管理 -->
+        <mxCell id="flow-db-request" value="数据库操作请求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-admin-system" target="process-6-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-6-2-to-auth" value="备份/恢复操作" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-2" target="store-auth-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-6-2-to-log" value="操作审计日志" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-2" target="store-log-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-log-to-6-2" value="历史操作记录" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-log-system" target="process-6-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-db-response" value="执行结果/统计报告" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-2" target="entity-admin-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6.3 系统参数配置 -->
+        <mxCell id="flow-config-request" value="参数配置请求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-admin-system" target="process-6-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-config-to-store" value="配置参数存储" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-3" target="store-config-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-store-to-config" value="历史配置读取" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-config-system" target="process-6-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-6-3-to-log" value="配置变更日志" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-3" target="store-log-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-config-response" value="配置生效确认" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-6-3" target="entity-admin-system" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

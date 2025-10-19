@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" modified="2025-10-15T12:00:00.000Z" agent="5.0" version="22.1.11" etag="dfd-level2-5-0-correct">
+  <diagram name="DFD Level 2 - 5.0 数据分析可视化模块" id="dfd-level2-5">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 外部实体 -->
+        <mxCell id="entity-user-visual" value="普通用户&#xa;(任何访问者)" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;fontSize=14;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="120" y="500" width="200" height="90" as="geometry" />
+        </mxCell>
+        
+        <!-- 注释: 模块5是公开访问功能，不限制角色 -->
+
+        <!-- 数据存储 -->
+        <mxCell id="store-job-visual" value="D3 职位数据仓" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="360" y="200" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store-match-visual" value="D4 匹配结果库" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="640" y="200" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- 分解过程: 严格按照论文 -->
+        <mxCell id="process-5-1" value="5.1&#xa;职位总体分析" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="420" y="420" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-5-2" value="5.2&#xa;技能需求分析" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="760" y="420" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-5-3" value="5.3&#xa;薪资水平分析" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1100" y="420" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-5-4" value="5.4&#xa;公司竞争分析" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1440" y="420" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流 -->
+        <!-- 5.1 职位总体分析 -->
+        <mxCell id="flow-job-to-analysis" value="职位统计数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-job-visual" target="process-5-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-match-to-analysis" value="匹配指标数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-match-visual" target="process-5-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-analysis-to-user" value="行业/城市分布图表" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-5-1" target="entity-user-visual" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5.2 技能需求分析 -->
+        <mxCell id="flow-job-to-skill" value="技能标签数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-job-visual" target="process-5-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-skill-to-user" value="热门技能TOP10/需求趋势" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-5-2" target="entity-user-visual" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5.3 薪资水平分析 -->
+        <mxCell id="flow-job-to-salary" value="薪资范围数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-job-visual" target="process-5-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-salary-to-user" value="薪资分布图/区间统计" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-5-3" target="entity-user-visual" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5.4 公司竞争分析 -->
+        <mxCell id="flow-job-to-company" value="公司信息数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-job-visual" target="process-5-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-company-to-user" value="公司竞争图表/统计报表" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-5-4" target="entity-user-visual" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

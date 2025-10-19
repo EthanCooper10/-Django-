@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>职位总体分析</h2>
+<div>
+    {% if chart %}
+        <img src="/static/charts/job_analysis.png" alt="职位分析图表">
+    {% else %}
+        <p>暂无数据</p>
+    {% endif %}
+</div>
+<a href="{% url 'dashboard' %}">返回仪表盘</a>
+{% endblock %}

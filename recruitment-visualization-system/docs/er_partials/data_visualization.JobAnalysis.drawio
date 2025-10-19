@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Copilot-Generator" version="28.2.7">
+  <diagram name="data_visualization.JobAnalysis" id="1760849524">
+    <mxGraphModel dx="1200" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="entity-data_visualization-JobAnalysis" value="JobAnalysis" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="120" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-data_visualization-JobAnalysis-1" value="id (PK)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="80" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-data_visualization-JobAnalysis-1" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-data_visualization-JobAnalysis" target="attr-data_visualization-JobAnalysis-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-data_visualization-JobAnalysis-2" value="job -> Job" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="760" y="80" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-data_visualization-JobAnalysis-2" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-data_visualization-JobAnalysis" target="attr-data_visualization-JobAnalysis-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-data_visualization-JobAnalysis-3" value="total_postings: IntegerField" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="130" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-data_visualization-JobAnalysis-3" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-data_visualization-JobAnalysis" target="attr-data_visualization-JobAnalysis-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-data_visualization-JobAnalysis-4" value="average_salary: DecimalField" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="180" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-data_visualization-JobAnalysis-4" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-data_visualization-JobAnalysis" target="attr-data_visualization-JobAnalysis-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-data_visualization-JobAnalysis-5" value="skills_required: TextField" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="230" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-data_visualization-JobAnalysis-5" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-data_visualization-JobAnalysis" target="attr-data_visualization-JobAnalysis-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-data_visualization-JobAnalysis-6" value="generated_at: DateTimeField" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="140" y="280" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-data_visualization-JobAnalysis-6" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-data_visualization-JobAnalysis" target="attr-data_visualization-JobAnalysis-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

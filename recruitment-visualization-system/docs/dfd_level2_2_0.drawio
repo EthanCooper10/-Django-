@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net" modified="2025-10-15T12:00:00.000Z" agent="5.0" version="22.1.11" etag="dfd-level2-2-0-correct">
+  <diagram name="DFD Level 2 - 2.0 个人资料管理模块" id="dfd-level2-2">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 外部实体 -->
+        <mxCell id="entity-user-profile" value="普通用户" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;fontSize=14;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="100" y="420" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entity-match-interface" value="外部过程&#xa;3.0 职位匹配分析模块" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;fontSize=12;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1430" y="420" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 数据存储 -->
+        <mxCell id="store-profile" value="D2 用户档案库" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="360" y="200" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- 分解过程: 严格按照论文 -->
+        <mxCell id="process-2-1" value="2.1&#xa;技能档案管理" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="360" y="360" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-2-2" value="2.2&#xa;薪资期望设置" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="680" y="360" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-2-3" value="2.3&#xa;个人信息维护" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1000" y="360" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流 -->
+        <mxCell id="flow-skill-input" value="技能信息录入" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-user-profile" target="process-2-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-skill-feedback" value="技能标签展示" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-2-1" target="entity-user-profile" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-2-1-to-store" value="技能档案存储" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-2-1" target="store-profile" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-store-to-2-1" value="历史技能读取" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-profile" target="process-2-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-salary-input" value="期望薪资设置" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-user-profile" target="process-2-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-salary-feedback" value="薪资参考/市场对比" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-2-2" target="entity-user-profile" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-2-2-to-store" value="薪资期望存储" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-2-2" target="store-profile" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-info-input" value="个人信息更新" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-user-profile" target="process-2-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-info-feedback" value="信息展示/修改确认" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-2-3" target="entity-user-profile" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-2-3-to-store" value="个人资料写入" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-2-3" target="store-profile" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-store-to-2-3" value="历史信息读取" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-profile" target="process-2-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-to-match" value="完整用户档案" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-profile" target="entity-match-interface" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

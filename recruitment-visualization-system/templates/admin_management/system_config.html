@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统配置</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>系统配置</h1>
+        <form method="post" action="{% url 'admin_management:system_config' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="site_name">网站名称:</label>
+                <input type="text" id="site_name" name="site_name" class="form-control" value="{{ config.site_name }}">
+            </div>
+            <div class="form-group">
+                <label for="admin_email">管理员邮箱:</label>
+                <input type="email" id="admin_email" name="admin_email" class="form-control" value="{{ config.admin_email }}">
+            </div>
+            <div class="form-group">
+                <label for="max_upload_size">最大上传文件大小 (MB):</label>
+                <input type="number" id="max_upload_size" name="max_upload_size" class="form-control" value="{{ config.max_upload_size }}">
+            </div>
+            <button type="submit" class="btn btn-primary">保存配置</button>
+        </form>
+    </div>
+</body>
+</html>

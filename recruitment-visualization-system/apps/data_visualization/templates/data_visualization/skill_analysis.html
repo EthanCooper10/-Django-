@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>技能需求分析</h2>
+<div>
+    {% if chart %}
+        <img src="/static/charts/skill_analysis.png" alt="技能分析图表">
+    {% else %}
+        <p>暂无数据</p>
+    {% endif %}
+</div>
+<a href="{% url 'dashboard' %}">返回仪表盘</a>
+{% endblock %}

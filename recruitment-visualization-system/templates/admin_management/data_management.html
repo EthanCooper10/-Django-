@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据管理</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>数据管理</h1>
+        <p>在此页面，管理员可以管理招聘数据，包括数据上传、清洗和分析。</p>
+
+        <h2>数据上传</h2>
+        <form action="{% url 'data_upload' %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label for="data_file">选择数据文件:</label>
+            <input type="file" id="data_file" name="data_file" required>
+            <button type="submit">上传</button>
+        </form>
+
+        <h2>数据清洗</h2>
+        <form action="{% url 'data_cleaning' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">开始数据清洗</button>
+        </form>
+
+        <h2>数据分析</h2>
+        <form action="{% url 'data_analysis' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">开始数据分析</button>
+        </form>
+
+        <h2>数据展示</h2>
+        <div id="data-visualization">
+            <!-- 数据可视化图表将会在此处展示 -->
+        </div>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

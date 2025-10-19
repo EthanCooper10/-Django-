@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" modified="2025-10-15T12:00:00.000Z" agent="5.0" version="22.1.11" etag="dfd-level2-3-0-correct">
+  <diagram name="DFD Level 2 - 3.0 职位匹配分析模块" id="dfd-level2-3">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 外部实体 -->
+        <mxCell id="entity-user-match" value="普通用户" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;fontSize=14;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="80" y="420" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entity-visual-interface" value="外部过程&#xa;5.0 数据分析可视化" style="shape=rectangle;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=12;fontStyle=1;rounded=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1440" y="420" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 数据存储 -->
+        <mxCell id="store-profile-match" value="D2 用户档案库" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="300" y="200" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store-job-match" value="D3 职位数据仓" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="780" y="160" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store-match-result" value="D4 匹配结果库" style="shape=partialRectangle;whiteSpace=wrap;html=1;strokeColor=#666666;fillColor=#f5f5f5;fontSize=12;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1100" y="640" width="240" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- 分解过程: 严格按照论文 -->
+        <mxCell id="process-3-1" value="3.1&#xa;技能匹配算法" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="360" y="360" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-3-2" value="3.2&#xa;匹配结果生成" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="720" y="360" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="process-3-3" value="3.3&#xa;匹配报告导出" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=14;fontStyle=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="1080" y="360" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 数据流 -->
+        <mxCell id="flow-match-request" value="匹配分析请求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-user-match" target="process-3-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-profile-to-3-1" value="用户技能档案" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-profile-match" target="process-3-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-job-to-3-1" value="职位技能要求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-job-match" target="process-3-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-3-1-to-3-2" value="匹配度计算结果" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-3-1" target="process-3-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-job-to-3-2" value="职位详细信息" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-job-match" target="process-3-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-3-2-to-user" value="匹配职位列表/推荐" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-3-2" target="entity-user-match" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-3-2-to-store" value="匹配记录存储" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-3-2" target="store-match-result" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-export-request" value="报告导出请求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="entity-user-match" target="process-3-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-store-to-3-3" value="历史匹配数据" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-match-result" target="process-3-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-3-3-to-user" value="PDF/Excel报告文件" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="process-3-3" target="entity-user-match" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow-to-visual" value="匹配统计指标" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=auto;html=1;strokeWidth=2;fontSize=12;endArrow=block;" parent="1" source="store-match-result" target="entity-visual-interface" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

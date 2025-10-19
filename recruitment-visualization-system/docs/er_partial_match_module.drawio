@@ -1,0 +1,226 @@
+<mxfile host="app.diagrams.net" modified="2025-10-19T00:00:00.000Z" agent="Partial ER Generator" version="21.1.0" etag="partial-er-match-v1">
+  <diagram id="partial-er-match" name="Match Module Partial ER">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="匹配模块局部 ER 图 (Partial ER - Match Module)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="400.00" y="20.00" width="600.00" height="40.00" as="geometry" />
+        </mxCell>
+        <mxCell id="entity-user" value="User
+用户" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100.00" y="100.00" width="180.00" height="70.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-user-id" value="id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=5;" vertex="1" parent="1">
+          <mxGeometry x="125.00" y="0.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-user-id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-user" target="attr-user-id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-user-username" value="username" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300.00" y="100.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-user-username" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-user" target="attr-user-username">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-user-email" value="email" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300.00" y="150.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-user-email" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-user" target="attr-user-email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entity-user_profile" value="UserProfile
+用户档案" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400.00" y="100.00" width="180.00" height="70.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-user_profile-id" value="id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=5;" vertex="1" parent="1">
+          <mxGeometry x="425.00" y="0.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-user_profile-id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-user_profile" target="attr-user_profile-id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-user_profile-user_id" value="user_id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="230.00" y="100.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-user_profile-user_id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-user_profile" target="attr-user_profile-user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-user_profile-user_id" value="(FK)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#d79b00;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="365.00" y="105.00" width="70.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-user_profile-phone_number" value="phone_number" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600.00" y="100.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-user_profile-phone_number" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-user_profile" target="attr-user_profile-phone_number">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-user_profile-resume" value="resume" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600.00" y="150.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-user_profile-resume" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-user_profile" target="attr-user_profile-resume">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entity-job" value="Job
+职位" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700.00" y="100.00" width="180.00" height="70.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job-id" value="id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=5;" vertex="1" parent="1">
+          <mxGeometry x="725.00" y="0.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job-id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job" target="attr-job-id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job-company_id" value="company_id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="530.00" y="100.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job-company_id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job" target="attr-job-company_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-job-company_id" value="(FK)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#d79b00;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="665.00" y="105.00" width="70.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job-title" value="title" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900.00" y="100.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job-title" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job" target="attr-job-title">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job-description" value="description" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900.00" y="150.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job-description" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job" target="attr-job-description">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entity-skill_tag" value="SkillTag
+技能标签" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000.00" y="400.00" width="180.00" height="70.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-skill_tag-id" value="id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=5;" vertex="1" parent="1">
+          <mxGeometry x="1025.00" y="300.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-skill_tag-id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-skill_tag" target="attr-skill_tag-id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-skill_tag-name" value="name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200.00" y="400.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-skill_tag-name" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-skill_tag" target="attr-skill_tag-name">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-skill_tag-category" value="category" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1200.00" y="450.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-skill_tag-category" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-skill_tag" target="attr-skill_tag-category">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entity-job_skill" value="JobSkill
+职位技能" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700.00" y="400.00" width="180.00" height="70.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_skill-id" value="id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=5;" vertex="1" parent="1">
+          <mxGeometry x="725.00" y="300.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_skill-id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_skill" target="attr-job_skill-id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_skill-job_id" value="job_id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="530.00" y="400.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_skill-job_id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_skill" target="attr-job_skill-job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-job_skill-job_id" value="(FK)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#d79b00;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="665.00" y="405.00" width="70.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_skill-skill_id" value="skill_id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="530.00" y="450.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_skill-skill_id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_skill" target="attr-job_skill-skill_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-job_skill-skill_id" value="(FK)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#d79b00;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="665.00" y="455.00" width="70.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_skill-required_level" value="required_level" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900.00" y="400.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_skill-required_level" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_skill" target="attr-job_skill-required_level">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entity-job_match_result" value="JobMatchResult
+匹配结果" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400.00" y="550.00" width="180.00" height="70.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_match_result-id" value="id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=5;" vertex="1" parent="1">
+          <mxGeometry x="425.00" y="450.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_match_result-id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_match_result" target="attr-job_match_result-id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_match_result-user_id" value="user_id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="230.00" y="550.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_match_result-user_id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_match_result" target="attr-job_match_result-user_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-job_match_result-user_id" value="(FK)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#d79b00;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="365.00" y="555.00" width="70.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_match_result-job_id" value="job_id" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="230.00" y="600.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_match_result-job_id" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_match_result" target="attr-job_match_result-job_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-job_match_result-job_id" value="(FK)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#d79b00;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="365.00" y="605.00" width="70.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_match_result-match_score" value="match_score" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600.00" y="550.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_match_result-match_score" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_match_result" target="attr-job_match_result-match_score">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-job_match_result-matched_at" value="matched_at" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="600.00" y="600.00" width="130.00" height="35.00" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-job_match_result-matched_at" style="endArrow=none;html=1;strokeWidth=1;" edge="1" parent="1" source="entity-job_match_result" target="attr-job_match_result-matched_at">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-user-profile" value="has" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="entity-user" target="entity-user_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-job-jobskill" value="requires" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="entity-job" target="entity-job_skill">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-skill-jobskill" value="tagged_in" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="entity-skill_tag" target="entity-job_skill">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-user-match" value="matched_by" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="entity-user" target="entity-job_match_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-job-match" value="matched_to" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="entity-job" target="entity-job_match_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-container-partial" value="图例 (Legend)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1;fontSize=12;fontStyle=1;align=center;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="50" y="800" width="500.00" height="120.00" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-pk-partial" value="主键 (PK)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=5;" vertex="1" parent="1">
+          <mxGeometry x="70.00" y="830.00" width="130.00" height="30.00" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-fk-partial" value="外键 (FK)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=4;dashed=1;dashPattern=4 2;" vertex="1" parent="1">
+          <mxGeometry x="220.00" y="830.00" width="130.00" height="30.00" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-req-partial" value="必填字段" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="370.00" y="830.00" width="130.00" height="30.00" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-opt-partial" value="可选字段" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70.00" y="870.00" width="130.00" height="30.00" as="geometry" />
+        </mxCell>
+        <mxCell id="note-desc-partial" value="本图仅展示匹配模块核心实体及其关系&#xa;完整 ER 图请参考 er_diagram.drawio" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#666666;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="570" y="810" width="300.00" height="60.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

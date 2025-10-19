@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司竞争分析</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/charts.js' %}"></script>
+</head>
+<body>
+    {% include 'base.html' %}
+    <div class="container">
+        <h1>公司竞争分析</h1>
+        <div id="company-analysis-chart">
+            <canvas id="companyChart"></canvas>
+        </div>
+        <div class="analysis-summary">
+            <h2>分析总结</h2>
+            <p>在此部分，您可以查看不同公司的竞争情况，包括职位数量、薪资水平等信息。</p>
+        </div>
+        <div class="data-table">
+            <h2>数据表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>公司名称</th>
+                        <th>职位数量</th>
+                        <th>平均薪资</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for company in companies %}
+                    <tr>
+                        <td>{{ company.name }}</td>
+                        <td>{{ company.job_count }}</td>
+                        <td>{{ company.average_salary }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        const ctx = document.getElementById('companyChart').getContext('2d');
+        const companyChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ company_labels|safe }},
+                datasets: [{
+                    label: '职位数量',
+                    data: {{ job_counts|safe }},
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

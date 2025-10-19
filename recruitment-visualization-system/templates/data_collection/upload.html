@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}数据上传 - 网络招聘数据分析系统{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">
+                <i class="fas fa-upload"></i> 数据上传
+            </h2>
+            
+            <!-- 上传表单 -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">上传招聘数据文件</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            <label for="file">选择文件</label>
+                            <input type="file" class="form-control-file" id="file" name="file" 
+                                   accept=".csv,.xlsx,.xls" required>
+                            <small class="form-text text-muted">
+                                支持CSV和Excel格式，文件大小不超过10MB
+                            </small>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle"></i> 文件格式要求：</h6>
+                            <ul class="mb-0">
+                                <li>必需列：职位名称、公司名称、城市、最低薪资、最高薪资</li>
+                                <li>可选列：学历要求、经验要求、职位描述、任职要求、职位福利、行业、公司规模、融资阶段、技能要求、发布日期</li>
+                                <li>薪资单位：K（千元）</li>
+                            </ul>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-upload"></i> 上传文件
+                        </button>
+                        <a href="{% url 'data_collection:file_list' %}" class="btn btn-secondary">
+                            <i class="fas fa-list"></i> 查看所有文件
+                        </a>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 最近上传的文件 -->
+            {% if uploaded_files %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">最近上传的文件</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>文件名</th>
+                                    <th>类型</th>
+                                    <th>大小</th>
+                                    <th>状态</th>
+                                    <th>总行数</th>
+                                    <th>有效行数</th>
+                                    <th>上传时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for file in uploaded_files %}
+                                <tr>
+                                    <td>{{ file.original_name }}</td>
+                                    <td>
+                                        <span class="badge badge-info">{{ file.get_file_type_display }}</span>
+                                    </td>
+                                    <td>{{ file.file_size|filesizeformat }}</td>
+                                    <td>
+                                        {% if file.status == 'success' %}
+                                            <span class="badge badge-success">成功</span>
+                                        {% elif file.status == 'failed' %}
+                                            <span class="badge badge-danger">失败</span>
+                                        {% elif file.status == 'processing' %}
+                                            <span class="badge badge-warning">处理中</span>
+                                        {% else %}
+                                            <span class="badge badge-secondary">待处理</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ file.total_rows }}</td>
+                                    <td>{{ file.valid_rows }}</td>
+                                    <td>{{ file.uploaded_at|date:"Y-m-d H:i" }}</td>
+                                    <td>
+                                        {% if file.status == 'pending' %}
+                                            <a href="{% url 'data_collection:validate' file.pk %}" 
+                                               class="btn btn-sm btn-primary">
+                                                <i class="fas fa-check"></i> 验证
+                                            </a>
+                                        {% elif file.status == 'failed' %}
+                                            <button class="btn btn-sm btn-danger" 
+                                                    data-toggle="tooltip" 
+                                                    title="{{ file.error_message }}">
+                                                <i class="fas fa-exclamation-triangle"></i> 查看错误
+                                            </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+$(function () {
+    $('[data-toggle="tooltip"]').tooltip()
+})
+</script>
+{% endblock %}

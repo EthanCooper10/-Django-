@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职位推荐</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>职位推荐</h1>
+        <p>根据您的技能和期望，以下是为您推荐的职位：</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>职位名称</th>
+                    <th>公司名称</th>
+                    <th>地点</th>
+                    <th>薪资范围</th>
+                    <th>匹配度</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in recommended_jobs %}
+                <tr>
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.company }}</td>
+                    <td>{{ job.location }}</td>
+                    <td>{{ job.salary_range }}</td>
+                    <td>{{ job.match_score }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a href="{% url 'job_matching:match_results' %}" class="btn">返回匹配结果</a>
+            <a href="{% url 'user_profile:skills' %}" class="btn">更新技能档案</a>
+        </div>
+    </div>
+</body>
+</html>
